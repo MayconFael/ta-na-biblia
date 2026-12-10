@@ -1,0 +1,8 @@
+{
+  "appId": "com.tanabiblia.app",
+  "appName": "Ta na Biblia",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0b132b"
+  }
+}
