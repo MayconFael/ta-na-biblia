@@ -1,0 +1,46 @@
+{
+  "versao": "2.1.0",
+  "atualizadoEm": "2026-12-10",
+  "perguntas": [
+    {
+      "id": "AT-001",
+      "texto": "A mula de Balaão falou com voz humana.",
+      "correta": true,
+      "explicacao": "Deus abriu a boca da jumenta, que questionou Balaão por tê-la espancado três vezes.",
+      "referencia": "Números 22:28-30",
+      "categoria": "Antigo Testamento",
+      "dificuldade": "facil",
+      "ativa": true
+    },
+    {
+      "id": "AT-002",
+      "texto": "O profeta Eliseu fez um machado de ferro flutuar na água.",
+      "correta": true,
+      "explicacao": "Eliseu lançou um pedaço de madeira no rio Jordão e o ferro do machado boiou.",
+      "referencia": "2 Reis 6:5-7",
+      "categoria": "Milagres",
+      "dificuldade": "medio",
+      "ativa": true
+    },
+    {
+      "id": "AT-003",
+      "texto": "Um homem morto ressuscitou ao tocar nos ossos de Eliseu.",
+      "correta": true,
+      "explicacao": "Ao jogarem o cadáver na sepultura de Eliseu, ele tocou nos ossos do profeta e voltou à vida.",
+      "referencia": "2 Reis 13:21",
+      "categoria": "Milagres",
+      "dificuldade": "medio",
+      "ativa": true
+    },
+    {
+      "id": "AT-004",
+      "texto": "O rei Nabucodonosor comeu capim como boi por um tempo.",
+      "correta": true,
+      "explicacao": "Por causa de sua soberba, ele perdeu a razão e viveu entre os animais até reconhecer a soberania de Deus.",
+      "referencia": "Daniel 4:33",
+      "categoria": "Antigo Testamento",
+      "dificuldade": "medio",
+      "ativa": true
+    }
+  ]
+}

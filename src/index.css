@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.celestial-bg {
+  background-color: #0b132b;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(245, 197, 66, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.pergaminho-card {
+  background: linear-gradient(180deg, #fffdf5 0%, #f8ecc9 100%);
+  border: 2px solid #d4a017;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(180, 130, 20, 0.18);
+}
+
+.btn-3d {
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
