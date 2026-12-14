@@ -800,10 +800,6 @@ export default function App() {
         {tela === 'cadastro' && (
           <section className="pergaminho-card rounded-3xl p-5 text-slate-900 space-y-5">
             <div className="text-center space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-900/10 border border-amber-700/20 text-amber-900 text-xs font-bold">
-                <Sparkles className="w-3.5 h-3.5" />
-                {perguntasFiltradas.length} perguntas prontas • Offline
-              </div>
               <h1 className="text-2xl font-black tracking-tight text-slate-900 pt-1">
                 Tá na Bíblia ou Tá Amarrado?
               </h1>
@@ -1449,7 +1445,7 @@ export default function App() {
                 onClick={restaurarPadrao}
                 className="py-2 rounded-lg bg-slate-200 text-slate-700 font-bold"
               >
-                Restaurar 70 Padrão
+                Restaurar Padrão
               </button>
             </div>
           </div>
