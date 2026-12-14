@@ -55,7 +55,7 @@ async function kvSet(key, value) {
   }
 }
 
-export function validarEPadronizarPacote(rawData) {
+export function validarEPadronizarPacote(rawData, origem = 'custom') {
   const lista = Array.isArray(rawData) ? rawData : rawData?.perguntas;
   if (!Array.isArray(lista) || lista.length === 0) {
     throw new Error('O JSON precisa conter uma lista válida em "perguntas".');
@@ -107,6 +107,7 @@ export function validarEPadronizarPacote(rawData) {
 
   return {
     versao: (!Array.isArray(rawData) && rawData?.versao) || 'custom-1.0',
+    origem,
     atualizadoEm:
       (!Array.isArray(rawData) && rawData?.atualizadoEm) ||
       new Date().toISOString().slice(0, 10),
@@ -116,20 +117,24 @@ export function validarEPadronizarPacote(rawData) {
 
 export async function carregarBancoPerguntas() {
   const salvo = await kvGet(KEY_PACK);
-  if (salvo && Array.isArray(salvo.perguntas) && salvo.perguntas.length > 0) {
+  const ehCustomizado = salvo && (salvo.origem === 'custom' || salvo.origem === 'ota');
+
+  if (ehCustomizado && Array.isArray(salvo.perguntas) && salvo.perguntas.length > 0) {
     return salvo;
   }
+
   const padrao = {
     versao: VERSAO_BANCO_PADRAO,
-    atualizadoEm: '2026-12-10',
+    origem: 'padrao',
+    atualizadoEm: new Date().toISOString().slice(0, 10),
     perguntas: PERGUNTAS_PADRAO,
   };
   await kvSet(KEY_PACK, padrao);
   return padrao;
 }
 
-export async function salvarBancoPerguntas(rawData) {
-  const pacote = validarEPadronizarPacote(rawData);
+export async function salvarBancoPerguntas(rawData, origem = 'custom') {
+  const pacote = validarEPadronizarPacote(rawData, origem);
   await kvSet(KEY_PACK, pacote);
   return pacote;
 }
@@ -137,7 +142,8 @@ export async function salvarBancoPerguntas(rawData) {
 export async function restaurarBancoPadrao() {
   const padrao = {
     versao: VERSAO_BANCO_PADRAO,
-    atualizadoEm: '2026-12-10',
+    origem: 'padrao',
+    atualizadoEm: new Date().toISOString().slice(0, 10),
     perguntas: PERGUNTAS_PADRAO,
   };
   await kvSet(KEY_PACK, padrao);
@@ -170,7 +176,7 @@ export async function sincronizarOta(url) {
     throw new Error(`Falha ao baixar banco remoto (HTTP ${resp.status}).`);
   }
   const json = await resp.json();
-  const pacote = await salvarBancoPerguntas(json);
+  const pacote = await salvarBancoPerguntas(json, 'ota');
   await kvSet(KEY_OTA_URL, limpa);
   return pacote;
 }
